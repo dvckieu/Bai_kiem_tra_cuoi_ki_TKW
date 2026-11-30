@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameSlot47 - Đặt Lịch Trò Chơi Theo Khung Giờ</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- MENU TRƯỢT BÊN TRÁI -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <button class="drawer-close-btn" id="closeDrawerBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="drawer-nav">
+            <a href="home.html" class="drawer-item active" data-drawer-action="reset">
+                <i class="fas fa-home"></i> <span>Trang chủ</span>
+            </a>
+            <a href="#gameGridSection" class="drawer-item" data-drawer-action="scroll-games">
+                <i class="fas fa-tags"></i> <span>Thể loại</span>
+            </a>
+            <a href="#" class="drawer-item" data-drawer-action="filter-almost">
+                <i class="fas fa-fire"></i> <span>Sắp đủ Slot (Hot)</span>
+            </a>
+
+            <div class="drawer-accordion">
+                <button class="drawer-item accordion-toggle">
+                    <div class="acc-left"><i class="fas fa-clock text-blue"></i> <span>Khung giờ</span></div>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </button>
+                <div class="accordion-content">
+                    <button class="sub-item" data-time-filter="all">Tất cả khung giờ</button>
+                    <button class="sub-item" data-time-filter="afternoon">Buổi chiều (14:00 - 17:30)</button>
+                    <button class="sub-item" data-time-filter="evening">Buổi tối (18:00 - 22:30)</button>
+                </div>
+            </div>
+
+            <div class="drawer-accordion open">
+                <button class="drawer-item accordion-toggle">
+                    <div class="acc-left"><i class="fas fa-gamepad text-blue"></i> <span>Loại trò chơi</span></div>
+                    <i class="fas fa-chevron-up arrow"></i>
+                </button>
+                <div class="accordion-content show">
+                    <button class="sub-item" data-cat-filter="all"><i class="fas fa-th-large"></i> Tất cả thể loại</button>
+                    <button class="sub-item" data-cat-filter="boardgame"><i class="fas fa-dice"></i> Board Game</button>
+                    <button class="sub-item" data-cat-filter="esports"><i class="fas fa-desktop"></i> Esports / LAN</button>
+                    <button class="sub-item" data-cat-filter="escape"><i class="fas fa-door-closed"></i> KBS / Murder Mystery</button>
+                </div>
+            </div>
+
+            <div class="drawer-divider"></div>
+            <div class="drawer-section-title">TÀI KHOẢN & TIỆN ÍCH</div>
+            <a href="profile/profie.html" class="drawer-item">
+                <i class="fas fa-ticket-alt text-gold"></i> <span>Hồ sơ & Lịch đã đặt</span>
+            </a>
+            <a href="#" class="drawer-item" id="drawerRandomBtn">
+                <i class="fas fa-random text-green"></i> <span>Ghép phòng ngẫu nhiên</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button class="menu-btn" id="openDrawerBtn" title="Mở danh mục"><i class="fas fa-bars"></i></button>
+            <a href="home.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-gamepad"></i></span>
+                <span class="logo-text">GameSlot47</span>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm trò chơi, phòng đấu, thể loại...">
+                <button class="clear-search" id="clearSearchBtn"><i class="fas fa-times"></i></button>
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="notif-btn" id="notifBtn" title="Thông báo">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="bookingBadge">0</span>
+            </button>
+
+            <div class="notif-popover" id="notifPopover">
+                <div class="notif-header">
+                    <span>Phòng đã giữ chỗ</span>
+                    <a href="profile/profie.html">Xem hồ sơ</a>
+                </div>
+                <div class="notif-body" id="notifBody"></div>
+            </div>
+
+            <!-- KHU VỰC TRẠNG THÁI TÀI KHOẢN (Render bằng JS) -->
+            <div id="authHeaderSlot"></div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badges">
+                <span class="badge-gold" id="heroTag">HOT SLOT</span>
+                <span class="badge-gray" id="heroRoomCount">4 Phòng</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Ma Sói: Đêm Trăng Máu</h1>
+            <div class="hero-meta">
+                <span class="rating"><i class="fas fa-star"></i> <span id="heroRating">9.5/10</span></span>
+                <span id="heroNextSlot">Khung giờ kế: 19:00</span>
+                <span id="heroDuration">90 phút / lượt</span>
+            </div>
+            <div class="hero-genres" id="heroGenres"></div>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div class="hero-actions">
+                <button class="btn-book-hero" id="heroBookBtn">
+                    <i class="fas fa-calendar-check"></i> ĐẶT LỊCH NGAY
+                </button>
+                <button class="btn-quick-random" id="heroRandomBtn">
+                    <i class="fas fa-bolt"></i> Ghép Nhanh
+                </button>
+            </div>
+        </div>
+        <div class="hero-thumbs" id="heroThumbs"></div>
+    </section>
+
+    <!-- TOP TRÒ CHƠI -->
+    <section class="container top-trending">
+        <div class="carousel-wrapper">
+            <div class="trending-list" id="trendingList"></div>
+        </div>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container main-layout" id="gameGridSection">
+        <div class="left-column">
+            <div class="filter-bar-container" id="advancedFilterBar">
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="tab-btn active" data-filter="all">Tất cả</button>
+                    <button class="tab-btn" data-filter="boardgame">Board Game</button>
+                    <button class="tab-btn" data-filter="esports">Esports / LAN</button>
+                    <button class="tab-btn" data-filter="escape">KBS / Murder Mystery</button>
+                </div>
+
+                <div class="advanced-controls">
+                    <select id="timePeriodFilter" class="dark-select">
+                        <option value="all">Mọi khung giờ</option>
+                        <option value="afternoon">Chiều (14h - 17h30)</option>
+                        <option value="evening">Tối (18h - 22h30)</option>
+                    </select>
+                    <select id="slotStatusFilter" class="dark-select">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="available">Còn chỗ trống</option>
+                        <option value="almost">Sắp đủ slot (≤ 2 chỗ)</option>
+                    </select>
+                    <button class="btn-reset-filter" id="resetAllFilters" title="Đặt lại bộ lọc">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-result-info" id="filterResultInfo"></div>
+            <div class="game-grid" id="gameGrid"></div>
+            <div id="paginationWrapper" class="pagination-wrapper"></div>
+        </div>
+
+        <aside class="right-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="far fa-star"></i> Ghép Slot Nhiều Nhất</h3>
+                <div class="sidebar-tabs" id="sidebarSortTabs">
+                    <span class="active" data-sort="hot">Hôm nay</span>
+                    <span data-sort="almost">Sắp đầy</span>
+                    <span data-sort="rating">Đánh giá</span>
+                </div>
+            </div>
+            <div class="sidebar-list" id="sidebarList"></div>
+        </aside>
+    </main>
+
+    <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU (BỎ EMAIL) -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="auth-modal-box">
+            <div class="auth-modal-top">
+                <h2 id="authModalHeading">Đăng ký</h2>
+                <button class="close-modal" id="closeAuthModal">&times;</button>
+            </div>
+
+            <!-- 3 Tab giống ảnh mẫu -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn" data-auth-tab="login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>ĐĂNG NHẬP</span>
+                </button>
+                <button class="auth-tab-btn active" data-auth-tab="register">
+                    <i class="fas fa-user-plus"></i>
+                    <span>ĐĂNG KÝ</span>
+                </button>
+                <button class="auth-tab-btn" data-auth-tab="forgot">
+                    <i class="fas fa-question-circle"></i>
+                    <span>QUÊN MẬT KHẨU</span>
+                </button>
+            </div>
+
+            <!-- FORM ĐĂNG NHẬP -->
+            <form class="auth-form-panel" id="loginForm">
+                <div class="auth-input-wrap">
+                    <input type="text" id="loginUsername" class="auth-input" placeholder="Tên đăng nhập / Tên hiển thị" required>
+                </div>
+                <div class="auth-input-wrap">
+                    <input type="password" id="loginPassword" class="auth-input" placeholder="Mật khẩu" required>
+                    <button type="button" class="toggle-pass" data-target="loginPassword"><i class="fas fa-eye"></i></button>
+                </div>
+                <p class="auth-error" id="loginError"></p>
+                <button type="submit" class="btn-auth-submit">ĐĂNG NHẬP</button>
+            </form>
+
+            <!-- FORM ĐĂNG KÝ (ĐÃ BỎ PHẦN EMAIL) -->
+            <form class="auth-form-panel active" id="registerForm">
+                <div class="auth-input-wrap">
+                    <input type="text" id="regDisplayName" class="auth-input" placeholder="Tên hiển thị" required>
+                </div>
+                <div class="auth-input-wrap">
+                    <input type="password" id="regPassword" class="auth-input" placeholder="Mật khẩu" required>
+                    <button type="button" class="toggle-pass" data-target="regPassword"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="auth-input-wrap">
+                    <input type="text" id="regRefCode" class="auth-input" placeholder="Mã giới thiệu (Tùy chọn)">
+                </div>
+                <div class="auth-input-wrap" id="confirmPassWrap">
+                    <input type="password" id="regConfirmPassword" class="auth-input" placeholder="Xác nhận mật khẩu" required>
+                    <button type="button" class="toggle-pass" data-target="regConfirmPassword"><i class="fas fa-eye"></i></button>
+                </div>
+                <p class="auth-error" id="regError"></p>
+
+                <!-- Khung xác minh robot giống ảnh mẫu -->
+                <div class="verify-box" id="humanVerifyBox">
+                    <label class="verify-check">
+                        <input type="checkbox" id="humanCheckbox">
+                        <span class="checkmark"></span>
+                        <span id="verifyLabel">Xác minh bạn không phải người máy</span>
+                    </label>
+                    <span class="verify-brand"><i class="fas fa-shield-alt"></i> GameGuard</span>
+                </div>
+
+                <button type="submit" class="btn-auth-submit">ĐĂNG KÝ</button>
+            </form>
+
+            <!-- FORM KHÔI PHỤC MẬT KHẨU BẰNG MÃ GIỚI THIỆU / TÊN HIỂN THỊ -->
+            <form class="auth-form-panel" id="forgotForm">
+                <div class="auth-input-wrap">
+                    <input type="text" id="forgotName" class="auth-input" placeholder="Nhập tên hiển thị đã đăng ký" required>
+                </div>
+                <div class="auth-input-wrap">
+                    <input type="password" id="forgotNewPass" class="auth-input" placeholder="Mật khẩu mới" required>
+                </div>
+                <p class="auth-error" id="forgotMsg"></p>
+                <button type="submit" class="btn-auth-submit">ĐẶT LẠI MẬT KHẨU</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ĐẶT LỊCH 3 BƯỚC -->
+    <div class="modal-backdrop" id="bookingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modalGameTitle">Đặt lịch trò chơi</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+
+            <div class="stepper">
+                <div class="step active" data-step="1">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Chọn Khung Giờ</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Thông Tin Slot</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Xác Nhận & Chờ</span>
+                </div>
+            </div>
+
+            <div class="step-panel active" id="step1Panel">
+                <div class="form-group">
+                    <label>Chọn ngày tham gia:</label>
+                    <input type="date" id="bookingDate" class="dark-input">
+                </div>
+                <div class="form-group">
+                    <label>Chọn khung giờ còn trống (Tự động cập nhật sĩ số):</label>
+                    <div class="time-slots-grid" id="timeSlotsGrid"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" id="toStep2Btn" disabled>Tiếp tục chọn Slot <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="step2Panel">
+                <div class="slot-summary-bar" id="selectedTimeSummary"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Số lượng người tham gia cùng bạn:</label>
+                        <input type="number" id="playerCount" class="dark-input" min="1" max="10" value="1">
+                        <small class="hint-text" id="maxSlotHint">Tối đa có thể đặt: 5 slot</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên trưởng nhóm / Người đặt:</label>
+                        <input type="text" id="playerName" class="dark-input" placeholder="Nhập tên của bạn...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cơ cấu giới tính nhóm bạn:</label>
+                    <div class="gender-grid">
+                        <div class="gender-box">
+                            <span><i class="fas fa-mars" style="color:#38bdf8;"></i> Nam</span>
+                            <input type="number" id="maleCount" class="dark-input" min="0" value="1">
+                        </div>
+                        <div class="gender-box">
+                            <span><i class="fas fa-venus" style="color:#f472b6;"></i> Nữ</span>
+                            <input type="number" id="femaleCount" class="dark-input" min="0" value="0">
+                        </div>
+                        <div class="gender-box">
+                            <span><i class="fas fa-genderless" style="color:#a78bfa;"></i> Khác</span>
+                            <input type="number" id="otherCount" class="dark-input" min="0" value="0">
+                        </div>
+                    </div>
+                    <p class="error-msg" id="genderError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Ghi chú thêm:</label>
+                    <input type="text" id="playerNote" class="dark-input" placeholder="VD: Lần đầu chơi, muốn ghép cùng nhóm vui vẻ...">
+                </div>
+
+                <div class="modal-footer space-between">
+                    <button class="btn-secondary" id="backToStep1"><i class="fas fa-arrow-left"></i> Quay lại</button>
+                    <button class="btn-primary" id="confirmBookingBtn">Xác nhận giữ Slot <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="step3Panel">
+                <div class="confirmation-card">
+                    <div class="status-banner" id="roomStatusBanner"></div>
+                    <div class="progress-section">
+                        <div class="progress-labels">
+                            <span>Tiến độ lấp đầy phòng:</span>
+                            <strong id="slotFractionText">8 / 10 người</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="slotProgressBar" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="booking-details-box" id="finalBookingDetails"></div>
+                    <div class="participants-preview">
+                        <h4>Danh sách người chơi đã đăng ký trong khung giờ này:</h4>
+                        <div class="avatar-chips" id="participantsList"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer space-between">
+                    <button class="btn-secondary" id="simulateJoinBtn">
+                        <i class="fas fa-user-plus"></i> Mô phỏng +1 người vào phòng
+                    </button>
+                    <button class="btn-primary" id="finishModalBtn">Hoàn tất</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top-grid">
+                <div class="footer-brand">
+                    <h2 class="footer-brand-title">GameSlot47</h2>
+                    <p class="footer-brand-desc">GameSlot47 là nền tảng đặt lịch trò chơi theo khung giờ, ghép slot board game, esports và giải trí cộng đồng dành cho người chơi tại Việt Nam.</p>
+                </div>
+                <div class="footer-col"><h4>ABOUT</h4><ul>
+                    <li><a href="info/about.html">About GameSlot47</a></li>
+                    <li><a href="info/press.html">Press</a></li>
+                    <li><a href="https://25050043-create.github.io/Portfolio_Nhom4/">Contact Us</a></li></ul></div>
+                <div class="footer-col"><h4>COMMUNITY</h4><ul>
+                    <li><a href="https://share.google/vrim9bKQIVTKmUW8e"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </div>
+                <div class="footer-col"><h4>LEGAL</h4><ul>
+                    <li><a href="info/copyright.html">Copyright</a></li>
+                    <li><a href="info/terms.html">Terms of Service</a></li>
+                    <li><a href="info/privacy.html">Privacy Policy</a></li>
+                    <li><a href="info/policy-safety.html">Policy &amp; Safety</a></li></ul></div>
+                <div class="footer-col"><h4>DEVELOPERS</h4><ul>
+                    <li><a href="info/developers.html">Developers</a></li>
+                    <li><a href="info/labs.html">Test New Features</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 GameSlot47. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Nạp dữ liệu từ thư mục game/ trước, sau đó nạp logic từ java/ -->
+    <script src="game/game.js"></script>
+<script src="java/java.js"></script>
+</body>
+</html>

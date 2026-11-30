@@ -1,0 +1,378 @@
+/* =========================================================
+           CSS TRANG HỒ SƠ CÁ NHÂN & LỊCH ĐÃ ĐẶT (profie.html)
+           ========================================================= */
+        .profile-wrapper {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
+        }
+
+        /* KHUNG THÔNG TIN USER TRÊN CÙNG */
+        .profile-header-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .profile-user-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .profile-avatar-wrap {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+        }
+        .profile-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #252934;
+            background: #181b22;
+        }
+        .btn-edit-avatar {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            border: 2px solid #0e1014;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-edit-avatar:hover { transform: scale(1.1); }
+
+        .profile-user-meta h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        .rank-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(168, 85, 247, 0.16);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+        }
+        .verified-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: #272b36;
+            color: #e2e8f0;
+        }
+        .profile-handle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .profile-joined {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 4 THẺ THỐNG KÊ NGANG */
+        .profile-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .p-stat-card {
+            background: #14161c;
+            border: 1px solid #232732;
+            border-radius: 10px;
+            padding: 18px 16px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .p-stat-card:hover { border-color: #38bdf8; }
+        .p-stat-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+        .p-stat-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* BANNER VIP / ĐẶC QUYỀN HỘI VIÊN */
+        .vip-promo-banner {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(20, 22, 28, 0.95));
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 10px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .vip-promo-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .vip-star-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .vip-promo-text strong {
+            display: block;
+            font-size: 14px;
+            color: var(--accent-gold);
+            margin-bottom: 2px;
+        }
+        .vip-promo-text span {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .vip-promo-link {
+            color: var(--accent-gold);
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* THANH TABS DANH MỤC (LỊCH ĐÃ ĐẶT / YÊU THÍCH / ĐANG CHỜ / HOÀN THÀNH / ĐIỂM SLOT / CÀI ĐẶT) */
+        .profile-tabs-bar {
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid #232732;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        .p-tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .p-tab-btn i { font-size: 15px; }
+        .p-tab-btn:hover { color: #fff; }
+        .p-tab-btn.active {
+            color: #38bdf8;
+            border-bottom-color: #38bdf8;
+        }
+
+        /* THANH TÌM KIẾM TRONG HỒ SƠ */
+        .profile-filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .profile-search-box {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+        }
+        .profile-search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .profile-search-box input {
+            width: 100%;
+            background: #14161c;
+            border: 1px solid #252934;
+            color: #fff;
+            padding: 9px 14px 9px 34px;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+        }
+        .profile-search-box input:focus { border-color: #38bdf8; }
+        .profile-count-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* LƯỚI THẺ LỊCH ĐÃ ĐẶT (POSTER DỌC + THÔNG TIN GIỜ + NÚT HỦY) */
+        .booked-poster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 18px;
+        }
+        .booked-card {
+            background: #14161c;
+            border: 1px solid #232732;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .booked-card:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+        }
+        .booked-poster-top {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .booked-poster-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+        .booked-card:hover .booked-poster-top img { transform: scale(1.05); }
+
+        .booked-slot-badge {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            background: #d97706;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+        .booked-status-pill {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 5px;
+            color: #000;
+        }
+        .booked-card-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .booked-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .booked-card-title:hover { color: #38bdf8; }
+        .booked-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+        .booked-card-meta span:last-child { color: var(--text-muted); }
+        .booked-card-sub {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .btn-cancel-mini {
+            margin-top: auto;
+            width: 100%;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #f87171;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .btn-cancel-mini:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* TAB CÀI ĐẶT TÀI KHOẢN */
+        .settings-panel-card {
+            background: #14161c;
+            border: 1px solid #232732;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 640px;
+        }
+        .settings-panel-card h3 {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .settings-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .vip-promo-banner { flex-direction: column; align-items: flex-start; }
+            .booked-poster-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }

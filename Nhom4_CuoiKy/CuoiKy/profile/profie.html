@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân - GameSlot47</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="./profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="../home.html" onclick="event.preventDefault(); goBackToHomeExact();" class="logo">
+                <span class="logo-icon"><i class="fas fa-gamepad"></i></span>
+                <span class="logo-text">GameSlot47</span>
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <a href="../home.html" onclick="event.preventDefault(); goBackToHomeExact();" class="btn-secondary" style="text-decoration: none; font-size: 13px; font-weight: 600;">
+                <i class="fas fa-arrow-left"></i> Trang chủ
+            </a>
+            <button class="btn-outline-action" onclick="handleProfileLogout()" style="border-color: rgba(239,68,68,0.4); color: #f87171; padding: 8px 14px; font-size: 12px; border-radius: 8px; background: rgba(239,68,68,0.08); cursor: pointer; font-weight: 700;">
+                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+        </div>
+    </header>
+
+    <main class="profile-wrapper">
+        <!-- HEADER THÔNG TIN NGƯỜI DÙNG -->
+        <section class="profile-header-box">
+            <div class="profile-user-left">
+                <div class="profile-avatar-wrap">
+                    <img id="profileAvatarImg" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nova" alt="Avatar">
+                    <button class="btn-edit-avatar" title="Chỉnh sửa hồ sơ" onclick="switchProfileTab('settings')">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </div>
+                <div class="profile-user-meta">
+                    <h1>
+                        <span id="profileDisplayName">Nova</span>
+                        <span class="rank-pill"><i class="fas fa-crown"></i> <span id="profileRankLabel">Tân thủ</span></span>
+                        <span class="verified-pill">Đã xác thực</span>
+                    </h1>
+                    <div class="profile-handle" id="profileUsernameHandle">@nova</div>
+                    <div class="profile-joined">
+                        <i class="far fa-calendar-alt"></i> <span id="profileJoinedDate">Tham gia: </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 THẺ THỐNG KÊ TỔNG QUAN -->
+        <section class="profile-stats-grid">
+            <div class="p-stat-card">
+                <div class="p-stat-val" id="statTotalBookings">0</div>
+                <div class="p-stat-lbl">TỔNG LỊCH ĐẶT</div>
+            </div>
+            <div class="p-stat-card">
+                <div class="p-stat-val" id="statCompleted">0</div>
+                <div class="p-stat-lbl">HOÀN THÀNH</div>
+            </div>
+            <div class="p-stat-card">
+                <div class="p-stat-val" id="statUpcoming">0</div>
+                <div class="p-stat-lbl">SẮP DIỄN RA</div>
+            </div>
+            <div class="p-stat-card">
+                <div class="p-stat-val" id="statSlotPoints">100</div>
+                <div class="p-stat-lbl">ĐIỂM SLOT</div>
+            </div>
+        </section>
+
+        <!-- BANNER HỘI VIÊN VIP -->
+        <section class="vip-promo-banner">
+            <div class="vip-promo-left">
+                <div class="vip-star-icon"><i class="fas fa-star"></i></div>
+                <div class="vip-promo-text">
+                    <strong>Trở thành Hội Viên VIP GameSlot47</strong>
+                    <span>Tích lũy Điểm Slot khi đặt phòng để nhận huy hiệu độc quyền, ưu tiên giữ chỗ giờ vàng và miễn phí nước uống!</span>
+                </div>
+            </div>
+            <button class="vip-promo-link" onclick="switchProfileTab('points')">
+                XEM NGAY <i class="fas fa-arrow-right"></i>
+            </button>
+        </section>
+
+        <!-- THANH TABS ĐIỀU HƯỚNG GỘP -->
+        <nav class="profile-tabs-bar" id="profileTabsBar">
+            <button class="p-tab-btn active" data-ptab="all" onclick="switchProfileTab('all')">
+                <i class="fas fa-history"></i>
+                <span id="tabLabelAll">LỊCH ĐÃ ĐẶT (0)</span>
+            </button>
+            <button class="p-tab-btn" data-ptab="upcoming" onclick="switchProfileTab('upcoming')">
+                <i class="fas fa-play-circle"></i>
+                <span id="tabLabelUpcoming">SẮP CHƠI (0)</span>
+            </button>
+            <button class="p-tab-btn" data-ptab="completed" onclick="switchProfileTab('completed')">
+                <i class="fas fa-check-circle"></i>
+                <span id="tabLabelCompleted">HOÀN THÀNH (0)</span>
+            </button>
+            <button class="p-tab-btn" data-ptab="favorites" onclick="switchProfileTab('favorites')">
+                <i class="fas fa-heart"></i>
+                <span id="tabLabelFav">YÊU THÍCH (0)</span>
+            </button>
+            <button class="p-tab-btn" data-ptab="points" onclick="switchProfileTab('points')">
+                <i class="fas fa-coins"></i>
+                <span>ĐIỂM SLOT</span>
+            </button>
+            <button class="p-tab-btn" data-ptab="settings" onclick="switchProfileTab('settings')">
+                <i class="fas fa-cog"></i>
+                <span>CÀI ĐẶT HỒ SƠ</span>
+            </button>
+        </nav>
+
+        <!-- KHU VỰC TÌM KIẾM & HIỂN THỊ DANH SÁCH THẺ -->
+        <div id="profileListSection">
+            <div class="profile-filter-row">
+                <div class="profile-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="profileSearchInput" placeholder="Tìm trò chơi đã đặt..." oninput="renderProfileContent()">
+                </div>
+                <div class="profile-count-label" id="profileShowingText">Hiển thị: 0 lịch đặt</div>
+            </div>
+
+            <div id="profileGridContainer"></div>
+        </div>
+
+        <!-- KHU VỰC ĐIỂM SLOT -->
+        <div id="profilePointsSection" style="display:none;">
+            <div class="settings-panel-card">
+                <h3><i class="fas fa-coins" style="color: var(--accent-gold);"></i> Lịch Sử & Quyền Lợi Điểm Slot</h3>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 14px;">
+                    Bạn đang sở hữu <strong style="color: var(--accent-gold); font-size: 16px;" id="pointsDetailVal">100 Điểm Slot</strong>.
+                    Mỗi lượt đặt slot thành công được cộng tự động <strong>+20 Điểm Slot</strong>.
+                </p>
+                <div style="background: #181b22; border: 1px solid #2a2f3d; border-radius: 8px; padding: 14px; font-size: 13px; color: #9ca3af;">
+                    <div>• <strong>100 điểm:</strong> Hạng Tân thủ — Tặng 1 lượt đổi khung giờ miễn phí.</div>
+                    <div style="margin-top: 6px;">• <strong>300 điểm:</strong> Hạng Chiến Thần — Giảm 10% phí phòng kịch bản thám tử.</div>
+                    <div style="margin-top: 6px;">• <strong>500 điểm:</strong> Hạng VIP — Ưu tiên đặt trước các phòng hot cuối tuần.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KHU VỰC CÀI ĐẶT HỒ SƠ CÁ NHÂN -->
+        <div id="profileSettingsSection" style="display:none;">
+            <div class="settings-panel-card">
+                <h3><i class="fas fa-user-edit" style="color: #38bdf8;"></i> Chỉnh Sửa Thông Tin Cá Nhân</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label>Tên hiển thị *</label>
+                        <input type="text" id="editDisplayName" class="dark-input" placeholder="Nhập tên hiển thị...">
+                    </div>
+                    <div class="form-group">
+                        <label>Tên định danh (@username)</label>
+                        <input type="text" id="editUsername" class="dark-input" placeholder="VD: nova47">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại mặc định khi đặt lịch</label>
+                        <input type="tel" id="editPhone" class="dark-input" placeholder="VD: 0901234567">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:6px;">
+                        <button class="btn-primary" onclick="saveProfileSettings()">
+                            <i class="fas fa-save"></i> Lưu thay đổi
+                        </button>
+                        <a href="../home.html" onclick="event.preventDefault(); goBackToHomeExact();" class="btn-secondary" style="text-decoration:none;">Về trang chủ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top-grid">
+                <div class="footer-brand">
+                    <h2 class="footer-brand-title">GameSlot47</h2>
+                    <p class="footer-brand-desc">GameSlot47 là nền tảng đặt lịch trò chơi theo khung giờ, ghép slot board game, esports và giải trí cộng đồng dành cho người chơi tại Việt Nam.</p>
+                </div>
+                <div class="footer-col"><h4>ABOUT</h4><ul>
+                    <li><a href="about.html">About GameSlot47</a></li>
+                    <li><a href="press.html">Press</a></li>
+                    <li><a href="contact.html">Contact Us</a></li></ul></div>
+                <div class="footer-col"><h4>COMMUNITY</h4><ul>
+                    <li><a href="https://share.google/vrim9bKQIVTKmUW8e"><i class="fab fa-youtube"></i> YouTube</a></li>
+               </div>
+                <div class="footer-col"><h4>LEGAL</h4><ul>
+                    <li><a href="copyright.html">Copyright</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="policy-safety.html">Policy &amp; Safety</a></li></ul></div>
+                <div class="footer-col"><h4>DEVELOPERS</h4><ul>
+                    <li><a href="developers.html">Developers</a></li>
+                    <li><a href="labs.html">Test New Features</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 GameSlot47. All rights reserved.</div>
+        </div>
+    </footer>
+<script src="../java/info.js"></script>
+
+    <!-- NẠP DỮ LIỆU TRÒ CHƠI ĐỂ LẤY POSTER -->
+    <script src="../game/game.js"></script>
+    <script src="./profile.js" defer></script>
+</body>
+</html>
